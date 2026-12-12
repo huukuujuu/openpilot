@@ -1,5 +1,28 @@
 # Repository memory
 
+- 2026-12-12: Owner replaces fixed5s route lookahead with speed-gap-dependent
+  response and requests commit/push to carrot-wip. Centre 80m curvature estimates
+  at their middle support point; use original future heading changes to release
+  passed bends. Trimmed first40m retain conservative one-sided estimates. Apply
+  MapTurnSpeedFactor/floor to physical targets before approach planning. Invert
+  d=(u²-target²)/(2a)+u*T, T=clip((vEgo-target)/a,0,2s), lower-bound by target;
+  use every intervening constraint. No camera/bump/CAN policy or MPC changes.
+  Recorded-input replay is not a prediction of changed driving or road validation.
+  Preserve the existing SPI vehicle experiments; no vehicle deployment requested
+  in this turn. Private evidence: new-chat/work/route-speed-20261212.
+
+- 2026-12-11: Owner explicitly approves PR622 removal of freeway/city pre-lane
+  preparation and automatic left ATC admission, including both settings. Keep
+  manual/assistant lane changes, right ATC dashed admission, recent-solid hold,
+  earlier-exit and OEM BSD vetoes. Integrate Mapbox token trimming, empty404,
+  gzip MVT and externalRouteActive gating; valid arrival instructions retain
+  priority over stock TBT even below1m. Add end/stale priority-release checks.
+  Submitted gzip path fails four regressions: truncated/corrupt streams escape
+  OSError handling and decoded/multimember payloads bypass1MiB bound. Use bounded
+  GzipFile reading and normalize decode errors, never caching failed payloads.
+  Related desktop914 checks pass/9 skips, final changed tests100 pass. This is
+  automated validation, not road validation; retain route-speed and SPI work.
+
 - 2026-12-11: Carnival2e2 has Kick enabled but no ECAN0 0x3C1/8; SPAS CRCs
   are valid, safetyParam188 lacks Kick and no indicator frames are submitted.
   Inspect93 uploaded segments;25 contain lamps. ECAN0 0x417/8 is independent
